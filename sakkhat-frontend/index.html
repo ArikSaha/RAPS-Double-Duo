@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAKKHAT — Smart Healthcare Queue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SAKKHAT home">
+      <span class="brand-mark">S</span>
+      <span><strong>SAKKHAT</strong><small>অপেক্ষা কমুক, সাক্ষাৎ হোক সহজ।</small></span>
+    </a>
+    <nav>
+      <a href="#booking">Appointment</a>
+      <a href="#queue">Live Queue</a>
+      <a href="#doctor">Doctor Panel</a>
+    </nav>
+    <span class="demo-pill"><i></i> Frontend Demo</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">SMART HEALTHCARE APPOINTMENT</span>
+        <h1>ডাক্তারের সিরিয়াল<br><em>এখন আরও সহজ।</em></h1>
+        <p>চেম্বার বা ক্লিনিক নির্বাচন করুন, পছন্দের ডাক্তার খুঁজুন এবং ঘরে বসেই Appointment নিন।</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">Appointment নিন <span>→</span></a>
+          <a class="btn btn-ghost" href="#queue">লাইভ সিরিয়াল দেখুন</a>
+        </div>
+        <div class="hero-points"><span>✓ সহজ বুকিং</span><span>✓ লাইভ Queue</span><span>✓ রোগীর Privacy</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-glow"></div>
+        <div class="mini-card">
+          <div class="mini-head"><span class="live-dot"></span> LIVE QUEUE <span class="mini-date">TODAY</span></div>
+          <div class="now-label">এখন ডাক চলছে</div>
+          <div class="big-token">১২</div>
+          <div class="mini-divider"></div>
+          <div class="mini-bottom"><span>পরবর্তী সিরিয়াল</span><strong>১৩</strong></div>
+          <div class="mini-bottom"><span>অপেক্ষমাণ রোগী</span><strong>০৮ জন</strong></div>
+        </div>
+        <div class="float-tag tag-one">✦ Emergency Priority</div>
+        <div class="float-tag tag-two">⌁ QR Queue Recovery</div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="section-heading">
+        <div><span class="eyebrow">BOOK YOUR VISIT</span><h2>Appointment বুক করুন</h2></div>
+        <p>ধাপে ধাপে তথ্য দিন। আপনার সিরিয়াল তৈরি হয়ে যাবে।</p>
+      </div>
+      <div class="booking-layout">
+        <form class="panel booking-form" id="bookingForm">
+          <div class="step-title"><span>01</span><div><h3>সেবা নির্বাচন করুন</h3><p>আপনি কোথায় ডাক্তার দেখাতে চান?</p></div></div>
+          <div class="choice-grid">
+            <label class="choice-card selected"><input type="radio" name="serviceType" value="chamber" checked><span class="choice-icon">⌂</span><strong>একক চেম্বার</strong><small>একজন ডাক্তারের চেম্বার</small></label>
+            <label class="choice-card"><input type="radio" name="serviceType" value="clinic"><span class="choice-icon">✚</span><strong>ক্লিনিক</strong><small>একাধিক বিভাগ ও ডাক্তার</small></label>
+          </div>
+
+          <div class="field-grid" id="clinicField" hidden>
+            <label class="field full">ক্লিনিক নির্বাচন করুন
+              <select id="clinicSelect"><option value="">ক্লিনিক নির্বাচন করুন</option><option>সিটি কেয়ার ক্লিনিক</option><option>লাইফলাইন ক্লিনিক</option><option>SAKKHAT ডেমো ক্লিনিক</option></select>
+            </label>
+          </div>
+
+          <div class="step-title step-gap"><span>02</span><div><h3>বিভাগ ও ডাক্তার নির্বাচন</h3><p>আপনার প্রয়োজন অনুযায়ী বিভাগ বেছে নিন।</p></div></div>
+          <div class="field-grid">
+            <label class="field">বিভাগ নির্বাচন করুন
+              <select id="departmentSelect" required>
+                <option value="">বিভাগ নির্বাচন করুন</option>
+                <option>Medicine</option><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Child Specialist</option><option>Dermatology</option>
+              </select>
+            </label>
+            <label class="field">ডাক্তার নির্বাচন করুন
+              <select id="doctorSelect" required><option value="">আগে বিভাগ নির্বাচন করুন</option></select>
+            </label>
+          </div>
+          <div class="doctor-info" id="doctorInfo"><span class="doctor-avatar">DR</span><div><strong>ডাক্তারের সময় এখানে দেখাবে</strong><small>বিভাগ ও ডাক্তার নির্বাচন করুন</small></div><span class="fee" id="baseFee">—</span></div>
+
+          <div class="step-title step-gap"><span>03</span><div><h3>রোগীর তথ্য</h3><p>Appointment সম্পন্ন করতে প্রয়োজনীয় তথ্য দিন।</p></div></div>
+          <div class="field-grid">
+            <label class="field">রোগীর নাম<input id="patientName" type="text" placeholder="আপনার নাম"></label>
+            <label class="field">মোবাইল নম্বর<input id="patientPhone" type="tel" placeholder="01XXXXXXXXX" maxlength="11" required></label>
+            <label class="field">বয়স<input id="patientAge" type="number" min="0" max="120" placeholder="বয়স"></label>
+            <label class="field">Appointment Date<input id="appointmentDate" type="date" required></label>
+          </div>
+          <div class="option-row emergency-option">
+            <label class="check-line"><input type="checkbox" id="emergencyCheck"><span class="check-custom"></span><span><strong>Emergency রোগী</strong><small>জরুরি ভিত্তিতে ডাক্তার দেখাতে হবে</small></span></label>
+            <span class="emergency-fee">অতিরিক্ত ৳<b>৩০০</b></span>
+          </div>
+          <div class="option-row privacy-option">
+            <label class="check-line"><input type="checkbox" id="hideNameCheck" checked><span class="check-custom"></span><span><strong>আমার নাম গোপন রাখুন</strong><small>মনিটরে শুধু Serial Number দেখানো হবে</small></span></label>
+            <span class="privacy-icon">◉</span>
+          </div>
+          <div class="price-summary"><span>মোট Appointment Fee</span><strong id="totalFee">৳৭০০</strong></div>
+          <button class="btn btn-primary submit-btn" type="submit">Appointment Confirm করুন <span>→</span></button>
+          <p class="form-note">এটি একটি frontend demo। এখানে বাস্তব পেমেন্ট বা হাসপাতালের বুকিং সম্পন্ন হয় না।</p>
+        </form>
+
+        <aside class="booking-aside">
+          <div class="aside-card">
+            <span class="aside-icon">✦</span><h3>Emergency Priority</h3><p>Emergency নির্বাচন করলে ডাক্তারের Queue-তে রোগীটি লাল রঙে চিহ্নিত হবে। ডাক্তার প্রয়োজন অনুযায়ী আগে ডাকতে পারবেন।</p>
+          </div>
+          <div class="aside-card">
+            <span class="aside-icon">⌁</span><h3>Missed Serial?</h3><p>মনিটরের QR Code স্ক্যান করে আপনার মিস হওয়া সিরিয়াল Queue-তে ফিরিয়ে আনতে পারবেন।</p>
+          </div>
+          <div class="aside-card aside-dark"><span class="secure-icon">◈</span><h3>আপনার Privacy গুরুত্বপূর্ণ</h3><p>Display Monitor-এ ডিফল্টভাবে রোগীর নাম নয়, Serial Number দেখানো হবে।</p></div>
+        </aside>
+      </div>
+      <div class="confirmation panel" id="confirmation" hidden></div>
+    </section>
+
+    <section class="section queue-section" id="queue">
+      <div class="section-heading">
+        <div><span class="eyebrow">WAITING ROOM DISPLAY</span><h2>লাইভ Queue Display</h2></div>
+        <span class="live-status"><i></i> DEMO LIVE</span>
+      </div>
+      <div class="display-board">
+        <div class="display-top"><div><span class="display-brand">SAKKHAT</span><small>SMART QUEUE DISPLAY</small></div><span id="displayDate">TODAY</span></div>
+        <div class="display-main">
+          <div class="current-box"><span>NOW SERVING</span><strong id="displayCurrent">১২</strong><small>বর্তমান সিরিয়াল</small></div>
+          <div class="next-box"><span>NEXT PATIENT</span><strong id="displayNext">১৩</strong><small>পরবর্তী সিরিয়াল</small></div>
+        </div>
+        <div class="display-bottom"><span><i class="live-dot"></i> Please wait for your serial</span><strong id="waitingCount">০৮ জন অপেক্ষমাণ</strong></div>
+      </div>
+      <div class="qr-recovery panel">
+        <div class="qr-copy"><span class="eyebrow">MISSED YOUR TURN?</span><h3>সিরিয়াল মিস করেছেন?</h3><p>নিচের QR Code স্ক্যান করে আপনার Token Number দিয়ে Queue-তে ফিরে আসুন। Demo-তে QR link একই ওয়েবসাইটের recovery section খুলবে।</p><div class="qr-instructions"><span>01 <b>QR Scan</b></span><span>02 <b>Token দিন</b></span><span>03 <b>Queue-তে ফিরুন</b></span></div></div>
+        <div class="qr-box"><div id="qrcode"><div class="qr-fallback">QR</div></div><small>SCAN TO REJOIN QUEUE</small></div>
+      </div>
+      <div class="recovery-panel panel" id="recovery">
+        <div><span class="eyebrow">QUEUE RECOVERY</span><h3>Missed Serial ফিরিয়ে আনুন</h3><p>আপনার Token Number লিখুন। Demo-তে পুনরায় যুক্ত হলে ২ জন সাধারণ রোগীর পরে সিরিয়াল দেওয়া হবে।</p></div>
+        <form id="recoveryForm" class="recovery-form"><input id="recoveryToken" placeholder="যেমন: SAK-001" required><button class="btn btn-primary" type="submit">Queue-তে ফিরুন</button></form>
+        <p class="inline-message" id="recoveryMessage" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section doctor-section" id="doctor">
+      <div class="section-heading">
+        <div><span class="eyebrow">DOCTOR TABLET</span><h2>Doctor Queue Panel</h2><p class="section-sub">ডাক্তার নিজেই Queue পরিচালনা করবেন — আলাদা Admin Panel নেই।</p></div>
+        <span class="doctor-badge">DOCTOR CONTROL</span>
+      </div>
+      <div class="doctor-dashboard">
+        <div class="doctor-toolbar panel">
+          <div><span class="eyebrow">TODAY'S CHAMBER</span><h3>ডা. আরিফ রহমান</h3><p>Medicine · 10:00 AM – 2:00 PM</p></div>
+          <button class="btn btn-start" id="startBtn">▶ Start</button>
+        </div>
+        <div class="doctor-stats">
+          <div class="stat-card"><small>NOW SERVING</small><strong id="doctorCurrent">১২</strong><span>বর্তমান সিরিয়াল</span></div>
+          <div class="stat-card"><small>NEXT IN LINE</small><strong id="doctorNext">১৩</strong><span>পরবর্তী সিরিয়াল</span></div>
+          <div class="stat-card"><small>WAITING</small><strong id="doctorWaiting">০৮</strong><span>অপেক্ষমাণ</span></div>
+          <div class="stat-card"><small>MISSED</small><strong id="missedCount">০১</strong><span>মিসড Queue</span></div>
+        </div>
+        <div class="queue-columns">
+          <div class="panel patient-list-panel">
+            <div class="list-heading"><div><h3>পরবর্তী রোগীরা</h3><p>রোগী দেখা শেষ হলে Next Patient চাপুন</p></div><button class="btn btn-next" id="nextBtn">Next Patient →</button></div>
+            <div class="queue-list" id="queueList"></div>
+          </div>
+          <div class="panel missed-panel">
+            <div class="list-heading"><div><h3>Missed Queue</h3><p>অনুপস্থিত রোগীরা এখানে থাকবে</p></div><span class="missed-icon">↗</span></div>
+            <div id="missedList" class="missed-list"><p class="empty-state">এখনো কোনো রোগী Missed হয়নি।</p></div>
+            <div class="missed-help">রোগী ফিরে এলে QR Code দিয়ে নিজে Queue-তে যুক্ত হতে পারবে।</div>
+          </div>
+        </div>
+        <p class="panel-note">Demo interaction: রোগীর কার্ড ডানদিকে swipe করুন অথবা “Missed” চাপুন। Emergency রোগী লাল রঙে চিহ্নিত থাকবে।</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">S</span><span><strong>SAKKHAT</strong><small>অপেক্ষা কমুক, সাক্ষাৎ হোক সহজ।</small></span></a><p>© 2026 SAKKHAT · Frontend Prototype</p></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
